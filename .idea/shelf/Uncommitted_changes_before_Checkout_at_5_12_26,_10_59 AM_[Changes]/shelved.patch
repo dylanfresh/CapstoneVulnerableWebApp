@@ -1,0 +1,19 @@
+Index: flask_app/app/main/routes.py
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>from flask import render_template, request, redirect, url_for, current_app\nfrom flask_app.app.main import bp\n\n@bp.route('/')\ndef index():\n    return render_template('index.html')\n\n\n\n@bp.route('/login', methods=['GET', 'POST'])\ndef login():\n    if request.method == 'POST':\n        action = request.form.get('action', 'login')\n\n        if action == 'toggle':\n            current_app.config[\"VULNERABLE\"] = not current_app.config[\"VULNERABLE\"]\n            return redirect(url_for(\"main.login\"))\n\n        username = request.form.get('username', '')\n        password = request.form.get('password', '')\n\n        if current_app.config[\"VULNERABLE\"]:\n            result = f\"Vulnerable: {username}\"\n        else:\n            result = f\"Secure: {username}\"\n\n        return render_template(\"login.html\",\n                               mode=\"VULNERABLE\" if current_app.config[\"VULNERABLE\"] else \"SECURE\",\n                               result=result,\n                               username=username, )\n\n    return render_template(\"login.html\",\n                           mode=\"VULNERABLE\" if current_app.config[\"VULNERABLE\"] else \"SECURE\",\n                           result=None,\n                           username='', )\n\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/flask_app/app/main/routes.py b/flask_app/app/main/routes.py
+--- a/flask_app/app/main/routes.py	(revision 141aaa77541d6b15666d605d0f23bff4984a7d6d)
++++ b/flask_app/app/main/routes.py	(date 1778608753723)
+@@ -1,6 +1,7 @@
+-from flask import render_template, request, redirect, url_for, current_app
++from flask import render_template, request, redirect, url_for, current_app, session
+ from flask_app.app.main import bp
+ 
++
+ @bp.route('/')
+ def index():
+     return render_template('index.html')
