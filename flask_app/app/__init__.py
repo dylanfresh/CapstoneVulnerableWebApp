@@ -1,10 +1,8 @@
 from flask import Flask
 from .config import Config
-from flask_sqlalchemy import SQLAlchemy
-from flask_migrate import Migrate
+from .extensions import db, migrate
+from flask_app.app.seed import seed_data
 
-db = SQLAlchemy()
-migrate = Migrate()
 
 def create_app(): #config_class=Config
     '''Function to use as a factory and house all the blueprints'''
@@ -26,6 +24,9 @@ def create_app(): #config_class=Config
 
     from flask_app.app.forum import f as forum
     app.register_blueprint(forum)
+
+    with app.app_context():
+        seed_data()
 
     # Home page route (non-blueprint is OK)
     @app.route('/')

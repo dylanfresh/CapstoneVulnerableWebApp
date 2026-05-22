@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin</title>
+</head>
+<body>
+
+    {% if mode == "VULNERABLE" %}
+
+        <div class="banner vuln">
+            <strong>VULNERABLE MODE</strong><br>
+            No role validation is enforced.
+        </div>
+
+    {% else %}
+
+        <div class="banner safe">
+            <strong>SECURE MODE</strong><br>
+            Admin authorization checks are enabled.
+        </div>
+
+    {% endif %}
+
+    <h1>Admin Dashboard</h1>
+
+    <div class="admin-panel">
+
+        <p>
+            Welcome to the administrator control panel.
+        </p>
+
+    </div>
+
+    <p>
+        This page should only be accessible to administrators.
+    </p>
+
+</body>
+</html>

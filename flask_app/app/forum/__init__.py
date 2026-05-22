@@ -6,4 +6,4 @@ f = Blueprint(
     url_prefix='/forum'
 )
 
-from app.forum import routes
+from flask_app.app.forum import routes

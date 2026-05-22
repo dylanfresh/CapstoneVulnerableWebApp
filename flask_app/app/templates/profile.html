@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Profile</title>
+</head>
+<body>
+
+    {% if mode == "VULNERABLE" %}
+
+        <div class="banner vuln">
+            <strong>VULNERABLE MODE</strong><br>
+            Broken Access Control is enabled.
+        </div>
+
+    {% else %}
+
+        <div class="banner safe">
+            <strong>SECURE MODE</strong><br>
+            Authorization checks are enforced.
+        </div>
+
+    {% endif %}
+
+    <h1>User Profile</h1>
+
+    <div class="profile-box">
+
+        <p>
+            <strong>User ID:</strong>
+            {{ user.id }}
+        </p>
+
+        <p>
+            <strong>Username:</strong>
+            {{ user.username }}
+        </p>
+
+        <p>
+            <strong>Role:</strong>
+            {{ user.role }}
+        </p>
+
+        <p>
+            <strong>Secret Data:</strong>
+            {{ user.secret }}
+        </p>
+
+    </div>
+    <br><br>
+
+    <a href="/admin">Go to Admin Dashboard</a>
+
+</body>
+</html>
