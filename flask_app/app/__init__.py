@@ -14,6 +14,9 @@ def create_app(): #config_class=Config
     migrate.init_app(app, db)
 
     # Initialize Flask extensions here
+    print(db)
+    print(app)
+    print(app.extensions)
 
     # Register blueprints here
     from flask_app.app.main import bp as main_bp
@@ -29,5 +32,23 @@ def create_app(): #config_class=Config
     @app.route('/')
     def index():
         return "Home page (replace with template later)"
- 
+    
+    # create db tables
+    with app.app_context():
+            db.create_all()
+
     return app
+
+# establish admin login information
+def seed_admin(app, db):
+    with app.app_context():
+        from .models import User
+
+        existing = User.query.filter_by(username="admin").first()
+
+        if not existing:
+            admin = User(username="admin", password="password")
+            db.session.add(admin)
+            db.session.commit()
+            print("Default admin user created.")
+            

@@ -9,6 +9,10 @@ def add_pid_header(response):
     response.headers["X-Server-PID"] = str(os.getpid())
     return response
 
+with app.app_context():
+    from flask_app.app import seed_admin
+    seed_admin()
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--port', type=int, default=5000)
